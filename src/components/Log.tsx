@@ -26,6 +26,7 @@ interface Observation {
 
 export default function Log() {
   const [severity, setSeverity] = useState(3);
+  const [now, setNow] = useState(() => Date.now());
   const [patients, setPatients] = useState<Patient[]>([]);
   const [patientId, setPatientId] = useState<number | "">("");
   const [caretakers, setCaretakers] = useState<Caretaker[]>([]);
@@ -38,7 +39,7 @@ export default function Log() {
 
   // Fetch patients on mount
   useEffect(() => {
-    fetch("http://localhost:8000/api/patients/")
+    fetch("/api/patients/")
       .then((res) => res.json())
       .then((data: Patient[]) => {
         setPatients(data);
@@ -50,16 +51,19 @@ export default function Log() {
   // Fetch caretakers and logs when patient changes
   useEffect(() => {
     if (patientId === "") return;
-    fetch(`http://localhost:8000/api/caretakers/${patientId}`)
+    fetch(`/api/caretakers/${patientId}`)
       .then((res) => res.json())
       .then((data: Caretaker[]) => {
         setCaretakers(data);
         setCaretakerId(data.length > 0 ? String(data[0].id) : "");
       })
       .catch(() => {});
-    fetch(`http://localhost:8000/api/logs/${patientId}`)
+    fetch(`/api/logs/${patientId}`)
       .then((res) => res.json())
-      .then(setLogs)
+      .then((data: Observation[]) => {
+        setLogs(data);
+        setNow(Date.now());
+      })
       .catch(() => {});
   }, [patientId]);
 
@@ -69,7 +73,7 @@ export default function Log() {
     setLoading(true);
     setMessage(null);
     try {
-      const res = await fetch("http://localhost:8000/api/logs/", {
+      const res = await fetch("/api/logs/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -84,8 +88,9 @@ export default function Log() {
       setMessage({ type: "success", text: "Log submitted!" });
       setNotes("");
       // Refresh logs
-      const refreshed = await fetch(`http://localhost:8000/api/logs/${patientId}`);
+      const refreshed = await fetch(`/api/logs/${patientId}`);
       setLogs(await refreshed.json());
+      setNow(Date.now());
     } catch {
       setMessage({ type: "error", text: "Something went wrong. Please try again." });
     } finally {
@@ -94,7 +99,7 @@ export default function Log() {
   }
 
   function formatTime(iso: string) {
-    const diff = Date.now() - new Date(iso).getTime();
+    const diff = now - new Date(iso).getTime();
     const mins = Math.floor(diff / 60000);
     if (mins < 60) return `${mins} min ago`;
     const hrs = Math.floor(mins / 60);

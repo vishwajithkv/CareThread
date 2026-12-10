@@ -12,7 +12,7 @@ export default function AddPatient() {
     setLoading(true);
     setMessage(null);
     try {
-      const res = await fetch("http://localhost:8000/api/patients/", {
+      const res = await fetch("/api/patients/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ first_name: fname, last_name: lname, age: Number(age) }),

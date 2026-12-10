@@ -32,7 +32,7 @@ export default function Alert() {
   const [alerts, setAlerts] = useState<AlertItem[]>([]);
 
   useEffect(() => {
-    fetch("http://localhost:8000/api/patients/")
+    fetch("/api/patients/")
       .then((res) => res.json())
       .then((data: Patient[]) => {
         setPatients(data);
@@ -44,7 +44,7 @@ export default function Alert() {
   useEffect(() => {
     if (patientId === "") return;
     const patient = patients.find((p) => p.id === patientId);
-    fetch(`http://localhost:8000/api/alerts/${patientId}`)
+    fetch(`/api/alerts/${patientId}`)
       .then((res) => res.json())
       .then((data: ApiAlert[]) => {
         const mapped: AlertItem[] = data.map((a, i) => ({

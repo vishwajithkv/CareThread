@@ -35,6 +35,7 @@ export default function Navbar({
 
       {navItems.map((item, index) => (
         <Button
+          key={item.page}
           page={item.page}
           text={item.text}
           icon={item.icon}

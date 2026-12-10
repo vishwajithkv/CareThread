@@ -1,4 +1,4 @@
-export function Avatar({ name, active = false, showDot = false }) {
+export function Avatar({ name, active = false, showDot = false }: { name: string; active?: boolean; showDot?: boolean }) {
   const initials = name
     .split(" ")
     .map((n) => n[0])

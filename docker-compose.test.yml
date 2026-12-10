@@ -1,0 +1,26 @@
+# Isolated disposable test database; never uses the deployment volume.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: carethread_test
+      POSTGRES_USER: carethread_test
+      POSTGRES_PASSWORD: ${TEST_DB_PASSWORD:?Set temporary test password}
+    tmpfs: [/var/lib/postgresql/data]
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U carethread_test -d carethread_test']
+      interval: 2s
+      timeout: 5s
+      retries: 30
+  backend-test:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      target: test
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_DB: carethread_test
+      POSTGRES_USER: carethread_test
+      POSTGRES_PASSWORD: ${TEST_DB_PASSWORD:?Set temporary test password}
+    depends_on:
+      db: {condition: service_healthy}

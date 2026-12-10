@@ -1,4 +1,6 @@
-export default function Button({ page, text, icon, index, isActive, onClick }) {
+import type { ReactNode } from "react";
+
+export default function Button({ page, text, icon, index, isActive, onClick }: { page: string; text: string; icon: ReactNode; index: number; isActive: boolean; onClick: () => void }) {
   return (
     <a
       href={page}

@@ -1,4 +1,4 @@
-export function LogCard({ observation, observer, note, time, severityLevel }) {
+export function LogCard({ observation, observer, note, time, severityLevel }: { observation: string; observer: string; note: string; time: string; severityLevel: string }) {
     return (
         <div className="relative w-full bg-white border border-gray-200 rounded-lg p-4 shadow-sm">
             <div className="flex flex-col">

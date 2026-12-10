@@ -1,12 +1,16 @@
+import os
 import psycopg2
 import psycopg2.extras
 
 def get_connection():
     return psycopg2.connect(
-        host="localhost",
-        database="carethread",
-        user="postgres",
-        password="care123"
+        host=os.environ.get("POSTGRES_HOST", "localhost"),
+        port=int(os.environ.get("POSTGRES_PORT", "5432")),
+        database=os.environ.get("POSTGRES_DB", "carethread"),
+        user=os.environ.get("POSTGRES_USER", "carethread"),
+        password=os.environ["POSTGRES_PASSWORD"],
+        connect_timeout=5,
+        options="-c statement_timeout=5000"
     )
 
 def execute_query(sql, params=None, fetch=True):

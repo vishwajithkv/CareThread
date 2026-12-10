@@ -17,7 +17,7 @@ export default function AddCaretaker() {
   const [message, setMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
 
   useEffect(() => {
-    fetch("http://localhost:8000/api/patients/")
+    fetch("/api/patients/")
       .then((res) => res.json())
       .then(setPatients)
       .catch(() => {});
@@ -28,7 +28,7 @@ export default function AddCaretaker() {
     setLoading(true);
     setMessage(null);
     try {
-      const res = await fetch("http://localhost:8000/api/caretakers/", {
+      const res = await fetch("/api/caretakers/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

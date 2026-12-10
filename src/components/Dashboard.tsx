@@ -44,7 +44,7 @@ export default function Dashboard() {
 
   // Fetch patients on mount
   useEffect(() => {
-    fetch("http://localhost:8000/api/patients/")
+    fetch("/api/patients/")
       .then((res) => res.json())
       .then((data: Patient[]) => {
         setPatients(data);
@@ -56,7 +56,7 @@ export default function Dashboard() {
   // Fetch logs when selected patient changes
   useEffect(() => {
     if (!selected) return;
-    fetch(`http://localhost:8000/api/logs/${selected.id}`)
+    fetch(`/api/logs/${selected.id}`)
       .then((res) => res.json())
       .then(setLogs)
       .catch(() => {});
