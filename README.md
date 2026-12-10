@@ -79,7 +79,7 @@ docker compose ps
 
 Open **http://localhost:8081** in the Linux Mint browser. Backend/database health: **http://localhost:8081/health**. API: **http://localhost:8081/api/patients/**. Internal backend port: 8000. PostgreSQL is not published. To inspect API documentation without publishing the backend, use `docker compose exec backend python -c 'import urllib.request; print(urllib.request.urlopen("http://localhost:8000/openapi.json").status)'`; local development exposes interactive docs at http://localhost:8000/docs.
 
-If changing `FRONTEND_PORT`, set the corresponding `CORS_ORIGINS` and use that port in checks. The supplied shell health script reads exported variables, so for a customized `.env` run `set -a; . ./.env; set +a` in your trusted local shell before calling it. Use simple shell-compatible values in `.env` if sourcing it.
+If changing `FRONTEND_PORT`, set the corresponding `CORS_ORIGINS` and use that published port in your browser. The health script checks backend, frontend and proxy routes over the application network using `docker compose exec`, so it also works from a Docker-based Jenkins agent. Verify the published browser URL separately on the host.
 
 Redeploy with the same `docker compose up` command. The stable `carethread` project name preserves the `carethread_postgres_data` volume across workspace paths. `docker compose stop` stops services; `docker compose down` removes containers but preserves the named data volume. **Never use `down -v` for deployment.** Never deploy two jobs into this same project concurrently. Switching project names creates a separate database volume.
 
